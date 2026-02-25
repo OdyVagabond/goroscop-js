@@ -1,0 +1,403 @@
+html, body {
+  height: 100%; /* Убедитесь, что высота 100% */
+  margin: 0; /* Убедитесь, что нет отступов */
+}
+
+body {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif, 'Arial Narrow', Arial, sans-serif, Courier, monospace, sans-serif;
+
+  padding: 20px;
+
+  background:
+      linear-gradient(rgba(97, 89, 127, 0.314), rgb(36, 87, 129)), 
+      url("/pexels-felixmittermeier-956981.jpg");
+
+  background-size: cover; /* Фон на весь экран */
+  background-position: center; /* Центрирование */
+  background-repeat: repeat-y; /* Не повторять */
+}
+
+a {
+  text-decoration: none;
+  color: #357fb4;;
+}
+a:hover {
+  text-decoration:dashed;}
+.header{
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  padding:15px 20px;
+  background: rgba(40, 78, 99, 0.237);
+  border-bottom: none;
+
+  position:relative;
+}
+.header__logo{
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  font-size:24px;
+  font-weight: bold;
+  color:#357fb4;
+}
+.header__title{
+  position: absolute;
+  left: 50%;
+  transform:translateX(-50%);
+
+  font-size:20px;
+  color:#f0f0f0;
+  font-weight: bold;
+  text-decoration: none;
+
+  opacity: 0.85;
+  letter-spacing: 2px;
+
+  text-shadow: 0 0 8px rgba(120,160,255,0.6);
+}
+.header__title:hover{
+  text-decoration:dashed;
+  opacity: 1;
+  text-shadow: 0 0 12px rgba(120,160,255,0.9);
+}
+.burger{
+  width: 3em;
+  height:2em;
+  background:none;
+  border:none;
+  cursor:pointer;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  z-index: 1001;
+}
+.burger span{
+ height: 2px;
+ background:rgb(240, 239, 237);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+.burger.active span:nth-child(1){
+  transform: rotate(45deg) translate(5px,5px) ;
+}
+.burger.active span:nth-child(2){
+  opacity:0;
+}
+.burger.active span:nth-child(3){
+  transform: rotate(-45deg) translate(6px,-6px) ;
+}
+
+
+.menu {
+  position:fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.5);
+
+  display: flex;
+  align-items:center;
+  justify-content: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s;
+}
+
+.menu.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap:20px;
+  text-align: center;
+}
+
+.menu__nav a{
+  font-size: 32px;
+  color:#f0f0f0;
+  text-decoration: none;
+
+  transition: color 0.3s,
+  transform 0.3s,
+  text-shadow 0.3s;
+
+
+
+}
+.menu__nav a {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.menu.active .menu__nav a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu__nav a:hover {
+  color: #9fd3ff;
+  transform: translateX(10px);
+
+  text-shadow:
+    0 0 5px rgba(159, 211, 255, 0.6),
+    0 0 15px rgba(159, 211, 255, 0.4);
+}
+
+
+
+h1 {
+  text-align: center;
+  color: #f0f0f0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+  font-weight: bold;
+}
+
+.container {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 50px;
+  background: rgba(0, 0, 0, 0.5); /* Полупрозрачный фон */
+  border: 2px solid white;
+  color: #f0f0f0; /* Сделать текст видимым */
+  border-radius: 8px;
+
+  
+}
+
+.tarot__container {
+  position:relative;
+  width:100%;
+  max-width:1100px;
+  
+  margin:0 auto;
+  overflow:visible  ;
+  padding: 140px 0 ;
+}
+.tarot-container::before{
+  content:'';
+  position: absolute;
+  inset:0;
+  background:radial-gradient(ellipse at center,
+  rgba(0,0,0,0) 55%,
+  rgba(0,0,0,0.35) 100%);
+  pointer-events: none;
+}
+.tarot__title{
+  font-size: 32px;
+  color:#f0f0f0;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.card{
+  margin-top: 80px;
+  text-align: center;
+
+  perspective:1000px;
+}
+
+.card__title{
+  font-size: 28px;
+  color:#f0f0f0;
+  margin-bottom: 20px;}
+
+  .tarot__deck {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap:20px;
+
+    width: max-content;
+    margin: 0 auto;
+  }
+
+  .card{
+    position: relative;
+    width: 100px;
+    height: 180px;
+
+   background:linear-gradient(135deg,#2c2f4a,#1b1e33);
+   border-radius:10px;
+   border:2px solid rgba(255,255,255,0.3);
+  
+   display:flex;
+   align-items:center;
+    justify-content:center;
+
+    color:white;
+    font-size:14px;
+
+    cursor:pointer;
+    transition: 
+    color 0.3s,
+    transform 0.3s,
+    text-shadow 0.3s; 
+  }
+  
+   .card:hover {
+  transform:
+    translateX(var(--x))
+    translateY(calc(var(--y) - 18px))
+    rotate(var(--r))
+    scale(1.05);
+
+
+   box-shadow:0 20px 40px rgba(0,0,0,0.6);
+   z-index: 10;
+  }
+
+.card-inner{
+  width:100%;
+  height: 100px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition: transform 0.6s;
+}
+
+.card.flipped .card-inner{
+  transform:rotateY(180deg);
+}
+.card-front, .card-back{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:10px;
+  font-size:16px;
+  text-align: center;
+  padding:10px;
+}
+
+.card-front{
+  background:linear-gradient(135deg,#4f6684,#2c3e50); 
+}
+
+.card-back {
+  background:linear-gradient(135deg,#3a2c5f,#1e1333);
+  transform:rotateY(180deg);
+}
+
+.card.dimmed{
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #0c0c0c;
+  background:rgba(202, 206, 229, 0.482);
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+button {
+  background-color: #4f6684;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+button:hover {
+  background-color: #c0cad4c7;
+}
+
+.fan{
+  position:absolute;
+  width: 140%;
+  left:-20%;
+  height: 300px;
+  pointer-events: auto  ;
+}
+.fan--top {
+ top:40px;
+ height: 200px;
+}
+.fan--bottom{
+ bottom:0;
+ height: 200px;
+}
+.card {
+  position: absolute;
+  width: 120px;
+  left: 50%;
+  top: 0;
+  transform:bottom center;
+  transition: 0.4s ease;
+  pointer-events: auto;
+  z-index: 10;
+}
+.card-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: 320px;
+  height: 220px;
+
+  background: rgba(20,20,40,0.95);
+  border-radius: 12px;
+  padding: 20px;
+
+  color: white;
+  text-align: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+
+  transition: 0.3s;
+  z-index: 300;
+}
+
+.card-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+.card.selected{
+  transform: 
+  translateX(var(--x))
+  rotate(var(--r))
+  translateY(-80px)
+  
+  scale(1.2);
+  z-index: 200;
+}
+
+
+#overlay {
+  position: fixed;
+inset:0;
+background : rgba(0,0,0,0.75);
+
+opacity: 0;
+pointer-events: none;
+transition:0.4s;
+z-index: 100;
+
+}
+
+#overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 50px;
+  padding: 70px;
+  color: #f0f0f0;
+}
+ 

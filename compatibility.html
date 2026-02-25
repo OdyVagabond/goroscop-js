@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Совместимость знаков</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+ <header class="header"> 
+    <a href="/"><div class="header__logo"> <span >🔮</span> Tarrot  </div></a>
+    <button class="burger" id="burger">&#9776;
+      <span>
+      </span>
+      <span></span>
+     <span></span>
+     <nav class ="nav" id="nav">
+        <a href="/">Главная</a>
+        <a href="/compatibility.html">Совместимость</a>
+        <a href="/about.html">О сайте</a>
+     </nav>
+    </button>
+  </header>
+  <div class="container">
+    <h1>Проверка совместимости знаков зодиака</h1>
+    <select id="sign1">
+      <option value="">Выберите знак 1</option>
+      <option value="овен">Овен</option>
+      <option value="телец">Телец</option>
+      <option value="близнецы">Близнецы</option>
+      <option value="рак">Рак</option>
+      <option value="лев">Лев</option>
+      <option value="дева">Дева</option>
+      <option value="весы">Весы</option>
+      <option value="скорпион">Скорпион</option>
+      <option value="стрелец">Стрелец</option>
+      <option value="козерог">Козерог</option>
+      <option value="водолей">Водолей</option>
+      <option value="рыбы">Рыбы</option>
+    </select>
+    <select id="sign2">
+      <option value="">Выберите знак 2</option>
+      <option value="овен">Овен</option>
+      <option value="телец">Телец</option>
+      <option value="близнецы">Близнецы</option>
+      <option value="рак">Рак</option>
+      <option value="лев">Лев</option>
+      <option value="дева">Дева</option>
+      <option value="весы">Весы</option>
+      <option value="скорпион">Скорпион</option>
+      <option value="стрелец">Стрелец</option>
+      <option value="козерог">Козерог</option>
+      <option value="водолей">Водолей</option>
+      <option value="рыбы">Рыбы</option>
+    </select>
+    <button onclick="checkCompatibility()">Проверить</button>
+    <div id="result">Cовместимость: <span id="colorChange"></span></div>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>

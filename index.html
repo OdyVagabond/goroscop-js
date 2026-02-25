@@ -3,45 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Совместимость знаков</title>
+  <title>Мир магии таро</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Проверка совместимости знаков зодиака</h1>
-    <select id="sign1">
-      <option value="">Выберите знак 1</option>
-      <option value="овен">Овен</option>
-      <option value="телец">Телец</option>
-      <option value="близнецы">Близнецы</option>
-      <option value="рак">Рак</option>
-      <option value="лев">Лев</option>
-      <option value="дева">Дева</option>
-      <option value="весы">Весы</option>
-      <option value="скорпион">Скорпион</option>
-      <option value="стрелец">Стрелец</option>
-      <option value="козерог">Козерог</option>
-      <option value="водолей">Водолей</option>
-      <option value="рыбы">Рыбы</option>
-    </select>
-    <select id="sign2">
-      <option value="">Выберите знак 2</option>
-      <option value="овен">Овен</option>
-      <option value="телец">Телец</option>
-      <option value="близнецы">Близнецы</option>
-      <option value="рак">Рак</option>
-      <option value="лев">Лев</option>
-      <option value="дева">Дева</option>
-      <option value="весы">Весы</option>
-      <option value="скорпион">Скорпион</option>
-      <option value="стрелец">Стрелец</option>
-      <option value="козерог">Козерог</option>
-      <option value="водолей">Водолей</option>
-      <option value="рыбы">Рыбы</option>
-    </select>
-    <button onclick="checkCompatibility()">Проверить</button>
-    <div id="result">Cовместимость: <span id="colorChange"></span></div>
+  <header class="header"> 
+    <a href="/"><div class="header__logo"> <span >🔮</span> Tarrot  </div></a>
+  <a href="/" class="header__title">Мир магии таро</a>
+
+    <button class="burger" id="burger">
+      <span>
+      </span>
+      <span></span>
+     <span></span>
+    
+    </button>
+  </header>
+  <div class="menu" id="menu">
+    <nav class ="menu__nav">
+        <a href="/">Главная</a>
+        <a href="/compatibility.html">Совместимость Знаков</a>
+        <a href="/about.html">О сайте</a>
+    </nav>
   </div>
+
+
+
+  <div class="container">
+    <h1>Добро пожаловать в мир магии таро</h1>
+    <p>Исследуйте тайны карт Таро, узнайте свое будущее и найдите ответы на важные вопросы жизни с помощью наших подробных раскладов и интерпретаций.</p>
+    <p>Начните свое путешествие в мир магии таро прямо сейчас!Просто нажми на кнопку,и случиться магия</p>
+
+
+    
+    <button onclick="location.href='/compatibility.html'">Проверить совместимость знаков зодиака</button> 
+    <button onclick="location.href='/tarot.html'">Узнать о раскладах таро</button>
+  <button onclick="location.href='/daily.html'">Краткий прогноз по 4 картам </button>
+
+
+  </div> 
+
+<section class ='tarot'>
+  <h2 class ="tarot__title">Колода Таро</h2>
+
+  <div class="tarot__container">
+    <div class ="fan fan--top"> </div>
+    <div class ="fan fan--bottom"></div>
+  </div>
+</section>
+
+<div class="card-modal" id="cardModal">
+  <h3 id="cardTitle"></h3>
+  <p id="cardText"></p>
+</div>
+
+
+<div id="overlay"></div>
+
+
+
+  <div class="footer" id="footer">
+    <p>© 2024 ММТ. Все права защищены.</p>
+  </div>
+ 
   <script src="/script.js"></script>
 </body>
 </html>
